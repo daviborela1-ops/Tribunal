@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>Tribunal das Ideias — Tribunal Completo</title>
+<style>
+:root{
+ --bg:#0c1220;--panel:#151f32;--panel2:#1b2940;--line:#34445f;
+ --text:#f4f6fb;--muted:#aebbd0;--gold:#e8c36e;--red:#ff8585;
+ --green:#78dda7;--blue:#91bfff;--violet:#c3a6ff;--shadow:0 18px 45px #0005;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#293958 0%,var(--bg) 55%);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,textarea,select{font:inherit}
+button{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;background:var(--gold);color:#211b0e;transition:.15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+.secondary{background:#34445f;color:var(--text)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+main{max-width:1120px;margin:auto;padding:22px 16px 56px}
+header{text-align:center;padding:20px 8px 25px}
+.eyebrow,.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #5a4b2e;color:var(--gold);background:#302819;border-radius:99px;padding:5px 11px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(2.1rem,7vw,4.2rem);line-height:1.05;margin:15px 0 9px;letter-spacing:-.045em}
+header p{color:var(--muted);max-width:670px;margin:0 auto}
+.panel{background:linear-gradient(145deg,#19253a,#131d2e);border:1px solid var(--line);border-radius:19px;padding:20px;margin:15px 0;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 12px;font-size:1.25rem}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.muted,small{color:var(--muted)}
+label{display:block;font-weight:800;margin:12px 0 7px}
+textarea,input,select{width:100%;border:1px solid #435574;border-radius:12px;background:#0c1525;color:var(--text);padding:13px;outline:none}
+textarea{min-height:100px;resize:vertical}
+textarea:focus,input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #91bfff20}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.step{padding:12px;border:1px solid var(--line);border-radius:12px;background:#101a2a}
+.step b{display:block;font-size:13px}.step span{font-size:12px;color:var(--muted)}
+.agent-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.group{border:1px solid var(--line);border-radius:15px;padding:14px;background:#101a2a}
+.group h3{margin:0 0 10px;font-size:16px}
+.group.prosecution h3{color:var(--red)}.group.defense h3{color:var(--green)}.group.judges h3{color:var(--gold)}
+.agent-mini{padding:9px 0;border-top:1px solid #2a3951}
+.agent-mini b{display:block;font-size:13px}.agent-mini span{font-size:12px;color:var(--muted)}
+#courtroom{display:none}
+.case-banner{padding:16px;border-radius:14px;background:#0d1727;border:1px solid var(--line);margin:12px 0}
+.case-banner .case-title{font-size:1.3rem;font-weight:900;margin-top:6px;overflow-wrap:anywhere}
+.phase{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:20px 0 9px}
+.phase:after{content:"";height:1px;background:var(--line);flex:1}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.agent-card{background:#101a2a;border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}
+.agent-card.prosecution{border-top:3px solid var(--red)}
+.agent-card.defense{border-top:3px solid var(--green)}
+.agent-card.judges{border-top:3px solid var(--gold)}
+.agent-card h4{margin:0 0 7px;font-size:14px}
+.agent-card p{margin:0;color:#dce4f1;font-size:13px;line-height:1.55}
+.agent-card .role{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:900;margin-bottom:6px}
+.verdict{border:1px solid #76623b;background:linear-gradient(145deg,#302819,#1c2230);border-radius:17px;padding:18px;margin-top:15px}
+.verdict h3{color:var(--gold);margin:0 0 8px}
+.verdict p{margin:7px 0}
+.verdict .result{font-size:1.35rem;font-weight:950}
+.scoreline{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.score{background:#101a2a;border-radius:12px;padding:11px;text-align:center}
+.score b{display:block;font-size:1.2rem}.score span{color:var(--muted);font-size:11px}
+.notice{border-left:3px solid var(--blue);padding:10px 13px;background:#15243a;border-radius:8px;color:#d7e5fb;font-size:13px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.hidden{display:none!important}
+@media(max-width:760px){.agent-groups,.cards{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">⚖️ Tribunal interativo • 9 agentes</div>
+ <h1>O Tribunal das Ideias</h1>
+ <p>Uma situação é apresentada, dois lados constroem seus argumentos e um colegiado de juízes avalia o caso antes de anunciar a decisão.</p>
+</header>
+
+<section class="panel">
+ <div class="section-head"><h2>📜 Como funciona o tribunal</h2><span class="pill">Sessão em 4 etapas</span></div>
+ <div class="steps">
+  <div class="step"><b>1. Abertura</b><span>O caso é registrado.</span></div>
+  <div class="step"><b>2. Acusação</b><span>3 agentes apontam riscos e danos.</span></div>
+  <div class="step"><b>3. Defesa</b><span>3 agentes examinam contexto e benefícios.</span></div>
+  <div class="step"><b>4. Julgamento</b><span>3 juízes deliberam e dão o veredito.</span></div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="section-head"><h2>🗂️ Registrar um novo processo</h2><span class="pill">Entrada do tribunal</span></div>
+ <label for="topic">Qual atitude ou situação será julgada?</label>
+ <textarea id="topic" maxlength="500" placeholder="Ex.: Uma pessoa espalhou um boato para prejudicar um colega."></textarea>
+ <div class="row">
+  <div><label for="context">Contexto adicional (opcional)</label><input id="context" maxlength="260" placeholder="Ex.: Foi uma brincadeira, mas a pessoa se magoou."></div>
+  <div><label for="category">Área do caso</label>
+   <select id="category">
+    <option value="auto">Detectar automaticamente</option><option value="convivencia">Convivência e respeito</option>
+    <option value="honestidade">Honestidade e confiança</option><option value="responsabilidade">Responsabilidade</option>
+    <option value="ajuda">Ajuda e solidariedade</option><option value="decisao">Decisão do dia a dia</option>
+   </select>
+  </div>
+ </div>
+ <div class="actions">
+  <button id="openCase">⚖️ Iniciar julgamento</button>
+  <button class="secondary" id="sample">Preencher caso de exemplo</button>
+  <button class="ghost" id="clear">Limpar</button>
+ </div>
+ <div class="notice">O tribunal avalia atitudes e argumentos, não define que uma pessoa inteira é “boa” ou “má”. O contexto e as consequências importam.</div>
+</section>
+
+<section class="panel">
+ <div class="section-head"><h2>👥 Os nove agentes do tribunal</h2><span class="pill">3 equipes • 3 agentes cada</span></div>
+ <div class="agent-groups">
+  <div class="group prosecution">
+   <h3>😈 Equipe Mal — Acusação</h3>
+   <div class="agent-mini"><b>1. Agente das Consequências</b><span>Investiga danos, riscos e efeitos sobre as pessoas.</span></div>
+   <div class="agent-mini"><b>2. Agente da Ética</b><span>Examina manipulação, injustiça, desrespeito e falta de honestidade.</span></div>
+   <div class="agent-mini"><b>3. Agente do Questionamento</b><span>Procura contradições e faz perguntas difíceis à defesa.</span></div>
+  </div>
+  <div class="group defense">
+   <h3>😇 Equipe Bem — Defesa</h3>
+   <div class="agent-mini"><b>4. Agente dos Benefícios</b><span>Identifica resultados positivos e possíveis vantagens.</span></div>
+   <div class="agent-mini"><b>5. Agente do Contexto</b><span>Considera motivos, circunstâncias e informações que faltam.</span></div>
+   <div class="agent-mini"><b>6. Agente das Soluções</b><span>Propõe alternativas responsáveis e formas de reparar danos.</span></div>
+  </div>
+  <div class="group judges">
+   <h3>⚖️ Equipe Juiz — Julgamento</h3>
+   <div class="agent-mini"><b>7. Juiz das Evidências</b><span>Separa fatos conhecidos de suposições.</span></div>
+   <div class="agent-mini"><b>8. Juiz do Equilíbrio</b><span>Pesa argumentos, intenções, impactos e contexto.</span></div>
+   <div class="agent-mini"><b>9. Juiz Presidente</b><span>Consolida a análise e anuncia a decisão final.</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="courtroom" class="panel" aria-live="polite">
+ <div class="section-head"><h2>🏛️ Sala de audiência</h2><span class="pill">Processo em análise</span></div>
+ <div class="case-banner"><div class="muted">CASO REGISTRADO</div><div class="case-title" id="caseName"></div><div class="muted" id="caseContext"></div></div>
+ <div class="phase">😈 Primeira equipe — acusação</div>
+ <div class="cards" id="prosecution"></div>
+ <div class="phase">😇 Segunda equipe — defesa</div>
+ <div class="cards" id="defense"></div>
+ <div class="phase">⚖️ Terceira equipe — colegiado de juízes</div>
+ <div class="cards" id="judges"></div>
+ <div class="verdict">
+  <h3>📣 Sentença do juiz presidente</h3>
+  <div class="result" id="decision"></div>
+  <p id="reason"></p>
+  <p id="recommendation"></p>
+  <div class="scoreline">
+   <div class="score"><b id="riskScore">—</b><span>Riscos identificados</span></div>
+   <div class="score"><b id="benefitScore">—</b><span>Aspectos positivos</span></div>
+   <div class="score"><b id="confidence">—</b><span>Grau de certeza</span></div>
+  </div>
+ </div>
+ <div class="actions">
+  <button id="newCase">Novo processo</button>
+  <button class="secondary" id="copyReport">Copiar ata do julgamento</button>
+  <button class="ghost" onclick="window.print()">Imprimir / salvar PDF</button>
+ </div>
+ <div class="notice">Decisão educativa e simulada. Os agentes deste protótipo usam regras e modelos de texto locais; não são nove modelos de IA independentes e não substituem orientação profissional ou avaliação humana em situações reais.</div>
+</section>
+<footer>O Tribunal das Ideias • Protótipo local em HTML • Nenhuma conta ou conexão é necessária</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const words=(s,re)=>re.test(s);
+function analyze(topic,context,category){
+ const t=(topic+" "+context).toLowerCase();
+ const kind=category==="auto"?
+  words(t,/manipul|chantag|coag|pressionar/)?"manipulation":
+  words(t,/mentir|mentira|boato|espalhar|enganar/)?"dishonesty":
+  words(t,/humilh|bully|zoar|ofender|insultar|excluir/)?"bullying":
+  words(t,/roubar|furtar|pegar.*sem permiss/)?"taking":
+  words(t,/ajud|doar|solidar|compartilh/)?"help":
+  words(t,/promess|responsab|atras|compromisso/)?"responsibility":"general":category;
+ const library={
+ manipulation:{risk:3,benefit:1,certainty:"Média",bad:["A manipulação pode tirar da outra pessoa a chance de escolher livremente. Isso prejudica a confiança e pode causar consequências emocionais ou sociais.","Uma intenção desejada não torna correto esconder informações ou pressionar alguém. É preciso avaliar se houve liberdade e transparência.","A defesa precisa explicar como a atitude respeitou a autonomia da outra pessoa. Sem essa explicação, há um problema ético importante."],good:["É possível que a pessoa estivesse tentando alcançar um objetivo ou evitar um conflito. Entender o motivo ajuda a avaliar o caso completo.","O contexto pode revelar medo, falta de comunicação ou uma situação difícil. Isso ajuda a compreender, embora não apague possíveis danos.","Uma alternativa melhor seria conversar diretamente, explicar o que deseja e aceitar a decisão da outra pessoa."],judge:["O relato aponta possível influência indevida sobre a escolha de alguém; isso merece atenção.","O motivo pode ajudar a compreender a atitude, mas não justifica retirar a liberdade de escolha de outra pessoa.","Se houve manipulação, a atitude deve ser interrompida e reparada. A conversa honesta é uma alternativa mais justa."]},
+ dishonesty:{risk:3,benefit:1,certainty:"Média",bad:["A mentira ou a divulgação de boato pode prejudicar reputações, causar conflitos e quebrar a confiança.","Mesmo quando parece pequena, uma informação falsa pode se espalhar e atingir pessoas que não participaram da situação.","A defesa precisa considerar quem foi afetado e se a informação era verdadeira e necessária."],good:["Pode haver medo, vergonha, confusão ou tentativa de evitar um conflito por trás da atitude.","Ouvir o contexto pode esclarecer por que a pessoa agiu assim e o que ela pretendia alcançar.","É possível corrigir a situação: esclarecer os fatos, assumir responsabilidade e reconstruir a confiança."],judge:["A informação apresentada sugere risco à confiança e à reputação de alguém.","O contexto deve ser ouvido, mas intenção e consequência são coisas diferentes.","A decisão mais responsável é corrigir a informação, reconhecer o impacto e evitar que o erro continue."]},
+ bullying:{risk:3,benefit:0,certainty:"Alta",bad:["Humilhar, intimidar ou excluir alguém pode causar sofrimento e tornar o ambiente inseguro.","Chamar algo de brincadeira não significa que todos estejam se divertindo. O impacto sobre a pessoa atingida importa.","A defesa precisa demonstrar que houve respeito e consentimento; sem isso, a atitude não deve ser normalizada."],good:["Talvez a pessoa tenha tentado fazer uma piada, chamar atenção ou repetido um comportamento que viu. Isso pode explicar, mas não justificar.","O contexto pode ajudar a decidir como interromper o comportamento e evitar que aconteça novamente.","Uma solução construtiva é parar, ouvir a pessoa atingida, pedir desculpas sem pressioná-la e buscar ajuda de um adulto responsável se necessário."],judge:["A atitude descrita apresenta risco claro à dignidade e ao bem-estar de outra pessoa.","Uma possível intenção de brincar não elimina o impacto negativo quando alguém é humilhado ou intimidado.","A conduta deve parar. É necessário reparar o dano com respeito e procurar apoio responsável se a situação continuar."]},
+ taking:{risk:3,benefit:0,certainty:"Média",bad:["Pegar algo sem permissão desrespeita o direito de quem é dono e pode causar prejuízo.","Mesmo que o objeto seja devolvido depois, a confiança pode ser afetada.","A defesa deve explicar a necessidade e considerar alternativas que respeitem a propriedade alheia."],good:["Pode existir uma necessidade urgente ou uma confusão sobre de quem era o objeto. O contexto precisa ser esclarecido.","Entender o motivo ajuda a encontrar uma solução que não repita o problema.","Devolver o objeto, conversar e pedir ajuda são caminhos mais responsáveis."],judge:["Pegar algo sem autorização tende a ser injusto, mas os detalhes do caso ainda importam.","Uma necessidade pode explicar a atitude, sem automaticamente torná-la correta.","A solução é esclarecer o ocorrido, devolver ou reparar o que foi afetado e pedir autorização no futuro."]},
+ help:{risk:0,benefit:3,certainty:"Média",bad:["Uma ajuda pode deixar de ser positiva se for imposta, expuser a pessoa ou ignorar seus limites.","É importante verificar se a pessoa realmente quer receber ajuda e se a ação é segura e adequada.","A defesa deve mostrar que a ajuda respeitou a autonomia e não criou outro problema."],good:["Ajudar pode aliviar dificuldades, fortalecer vínculos e melhorar a convivência.","Quando é oferecida com respeito, a solidariedade pode beneficiar quem recebe e quem participa.","Uma boa ajuda pergunta do que a pessoa precisa, respeita a resposta e busca apoio adequado quando necessário."],judge:["A atitude apresenta benefícios claros quando é voluntária, respeitosa e adequada à necessidade.","Os limites e a vontade de quem recebe a ajuda também precisam ser considerados.","A decisão é favorável à ajuda responsável, desde que ela respeite a pessoa e não cause novos danos."]},
+ responsibility:{risk:2,benefit:2,certainty:"Baixa",bad:["Não cumprir um compromisso pode afetar outras pessoas que estavam contando com aquilo.","Se a pessoa não avisa ou não tenta resolver, o problema pode aumentar.","A defesa precisa considerar se houve aviso, imprevisto ou tentativa de compensar o impacto."],good:["Imprevistos, dificuldades e limitações podem explicar por que um compromisso não foi cumprido.","Uma situação isolada não define o caráter de alguém; é importante observar o contexto e a atitude depois do ocorrido.","Avisar, explicar com sinceridade e combinar uma solução demonstra responsabilidade."],judge:["Há um possível impacto sobre outras pessoas, mas faltam detalhes para avaliar a responsabilidade completa.","É necessário distinguir descuido de um imprevisto fora do controle da pessoa.","A decisão depende do contexto. O melhor caminho é comunicar o ocorrido e buscar reparar o compromisso."]},
+ general:{risk:2,benefit:2,certainty:"Baixa",bad:["É importante perguntar quem pode ser prejudicado, quais consequências podem surgir e se todos foram tratados com respeito.","Uma boa intenção não garante um bom resultado. A atitude precisa ser avaliada também pelo impacto que causa.","Ainda faltam detalhes para afirmar que a situação é totalmente correta ou incorreta."],good:["O contexto e os motivos podem revelar benefícios que não aparecem na descrição inicial.","É possível que a atitude resolva um problema ou atenda a uma necessidade legítima, dependendo de como foi feita.","Uma avaliação justa deve ouvir as pessoas envolvidas e considerar alternativas responsáveis."],judge:["O tribunal recebeu uma descrição inicial, mas não tem todos os fatos necessários para uma conclusão absoluta.","Os dois lados apresentaram pontos relevantes: consequências precisam ser consideradas junto com motivos e contexto.","O colegiado recomenda cautela: esclarecer os fatos, respeitar as pessoas envolvidas e escolher a alternativa que reduza danos."]}
+ };
+ const x=library[kind]||library.general;
+ const extra=context.trim()?` Contexto registrado: ${context.trim()}.`: "";
+ return {kind,x,extra};
+}
+function card(name,role,text,cls){
+ const el=document.createElement("article");el.className="agent-card "+cls;
+ const r=document.createElement("div");r.className="role";r.textContent=role;
+ const h=document.createElement("h4");h.textContent=name;
+ const p=document.createElement("p");p.textContent=text;
+ el.append(r,h,p);return el;
+}
+function render(){
+ const topic=$("topic").value.trim(),context=$("context").value.trim();
+ if(!topic){$("topic").focus();return}
+ const {x,extra}=analyze(topic,context,$("category").value);
+ $("caseName").textContent=topic;
+ $("caseContext").textContent=context?"Contexto: "+context:"Nenhum contexto adicional foi informado.";
+ const prosecution=[
+  ["Agente 1 — Consequências","ANÁLISE DE IMPACTO",x.bad[0]],
+  ["Agente 2 — Ética","ANÁLISE DE PRINCÍPIOS",x.bad[1]],
+  ["Agente 3 — Questionamento","PONTO DE CONTESTAÇÃO",x.bad[2]]
+ ];
+ const defense=[
+  ["Agente 4 — Benefícios","POSSÍVEIS ASPECTOS POSITIVOS",x.good[0]],
+  ["Agente 5 — Contexto","CIRCUNSTÂNCIAS",x.good[1]+extra],
+  ["Agente 6 — Soluções","PROPOSTA CONSTRUTIVA",x.good[2]]
+ ];
+ const judges=[
+  ["Juiz 7 — Evidências","O QUE É POSSÍVEL AFIRMAR",x.judge[0]],
+  ["Juiz 8 — Equilíbrio","PONDERAÇÃO DOS LADOS",x.judge[1]],
+  ["Juiz 9 — Presidente","FUNDAMENTO DA DECISÃO",x.judge[2]]
+ ];
+ [["prosecution",prosecution,"prosecution"],["defense",defense,"defense"],["judges",judges,"judges"]].forEach(([id,items,cls])=>{
+  $(id).replaceChildren(...items.map(a=>card(a[0],a[1],a[2],cls)));
+ });
+ let verdict=x.risk>=3?"ATITUDE REPROVADA":x.benefit>=3?"ATITUDE APROVADA COM CONDIÇÕES":"DECISÃO DEPENDE DE MAIS CONTEXTO";
+ if(x.kind==="general"||x.kind==="responsibility")verdict="ANÁLISE INCONCLUSIVA";
+
+ $("decision").textContent=verdict;
+ $("reason").textContent=x.judge[2];
+ $("recommendation").textContent="Orientação do tribunal: "+
+  (x.kind==="bullying"?"interromper a conduta e buscar apoio responsável se necessário.":
+   x.kind==="manipulation"?"agir com transparência e respeitar a escolha de todos.":
+   x.kind==="dishonesty"?"corrigir informações falsas e reconstruir a confiança.":
+   x.kind==="help"?"oferecer ajuda sem impor e respeitar limites.":
+   "esclarecer os fatos e procurar uma solução respeitosa.");
+
+ $("riskScore").textContent=x.risk+"/3";
+ $("benefitScore").textContent=x.benefit+"/3";
+ $("confidence").textContent=x.certainty;
+
+ $("courtroom").style.display="block";
+ $("courtroom").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+$("openCase").addEventListener("click",render);
+
+$("topic").addEventListener("keydown",e=>{
+ if(e.ctrlKey&&e.key==="Enter")render();
+});
+
+$("sample").onclick=()=>{
+ $("topic").value="Uma pessoa espalhou um boato para prejudicar um colega.";
+ $("context").value="Ela disse que era só uma brincadeira, mas o colega ficou chateado.";
+ $("category").value="auto";
+ render();
+};
+
+$("clear").onclick=()=>{
+ $("topic").value="";
+ $("context").value="";
+ $("category").value="auto";
+ $("courtroom").style.display="none";
+};
+
+$("newCase").onclick=()=>{
+ $("courtroom").style.display="none";
+ $("topic").focus();
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+$("copyReport").onclick=async()=>{
+ const lines=[
+  "O TRIBUNAL DAS IDEIAS",
+  "CASO: "+$("caseName").textContent,
+  "CONTEXTO: "+$("caseContext").textContent,
+  "",
+  "ACUSAÇÃO",
+  ...Array.from($("prosecution").children).map(e=>e.innerText),
+  "",
+  "DEFESA",
+  ...Array.from($("defense").children).map(e=>e.innerText),
+  "",
+  "COLEGIADO",
+  ...Array.from($("judges").children).map(e=>e.innerText),
+  "",
+  "SENTENÇA: "+$("decision").textContent,
+  $("reason").textContent,
+  $("recommendation").textContent
+ ];
+
+ try{
+  await navigator.clipboard.writeText(lines.join("\n"));
+  $("copyReport").textContent="Ata copiada!";
+  setTimeout(()=>{
+   $("copyReport").textContent="Copiar ata do julgamento";
+  },1600);
+ }catch(e){
+  alert("Não foi possível copiar automaticamente. Use a opção Imprimir / salvar PDF.");
+ }
+};
+</script>
+</body>
+</html>
